@@ -1,0 +1,6 @@
+{
+  "name": "Atelier Decants",
+  "description": "Small-batch 5 ml cologne decants catalog with one-tap DM/SMS ordering and member points rewards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

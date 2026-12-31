@@ -1,0 +1,283 @@
+{
+  "entities": {
+    "Cologne": {
+      "title": "Cologne",
+      "description": "A 5 ml fragrance decant listed in the public storefront catalog.",
+      "type": "object",
+      "properties": {
+        "house": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Fragrance brand or house name."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Fragrance title."
+        },
+        "price": {
+          "type": "number",
+          "description": "USD price for a 5 ml decant (1 to 200)."
+        },
+        "inStock": {
+          "type": "boolean",
+          "description": "Whether the 5 ml decant is currently available to order."
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Whether this decant appears in the spotlight slot."
+        },
+        "notesLine": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140,
+          "description": "Short key-notes line shown on the catalog card."
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400,
+          "description": "Editorial scent description."
+        },
+        "concentration": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Fragrance concentration (e.g., Eau de Parfum)."
+        },
+        "longevity": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Expected longevity label (e.g., 8-10 hrs)."
+        },
+        "season": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Best wearing season."
+        },
+        "tags": {
+          "type": "array",
+          "description": "Filter tags (fresh, warm, night, budget), max 4."
+        },
+        "occasions": {
+          "type": "array",
+          "description": "Occasion labels, max 4."
+        },
+        "pyramidTop": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Top notes."
+        },
+        "pyramidHeart": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Heart notes."
+        },
+        "pyramidBase": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Base notes."
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 600,
+          "description": "Product photo URL."
+        },
+        "sortOrder": {
+          "type": "number",
+          "description": "Display sort order."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last update."
+        }
+      },
+      "required": [
+        "house",
+        "name",
+        "price",
+        "inStock",
+        "featured",
+        "notesLine",
+        "summary",
+        "concentration",
+        "longevity",
+        "season",
+        "tags",
+        "occasions",
+        "pyramidTop",
+        "pyramidHeart",
+        "pyramidBase",
+        "imageUrl",
+        "sortOrder",
+        "updatedAt"
+      ]
+    },
+    "StoreConfig": {
+      "title": "StoreConfig",
+      "description": "Public storefront SMS contact, payment handle, and delivery configuration.",
+      "type": "object",
+      "properties": {
+        "brandName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "smsPhone": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 30,
+          "pattern": "^[0-9+()\\-\\s]+$"
+        },
+        "smsDisplay": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 30
+        },
+        "venmoHandle": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "instagramHandle": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "pickupNote": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "shippingCost": {
+          "type": "number"
+        },
+        "freeShippingMin": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "brandName",
+        "smsPhone",
+        "smsDisplay",
+        "venmoHandle",
+        "instagramHandle",
+        "pickupNote",
+        "shippingCost",
+        "freeShippingMin",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A customer SMS order logged for operator fulfillment.",
+      "type": "object",
+      "properties": {
+        "orderCode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 16,
+          "pattern": "^AD-[0-9]{4,8}$"
+        },
+        "customerName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "customerPhone": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "itemsSummary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "itemCount": {
+          "type": "number"
+        },
+        "totalDollars": {
+          "type": "number"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["Venmo", "Cash"]
+        },
+        "deliveryMethod": {
+          "type": "string",
+          "enum": ["Local Pickup", "USPS Shipping"]
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "confirmed", "ready", "completed", "cancelled"]
+        },
+        "operatorNote": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderCode",
+        "customerName",
+        "customerPhone",
+        "itemsSummary",
+        "itemCount",
+        "totalDollars",
+        "paymentMethod",
+        "deliveryMethod",
+        "note",
+        "status",
+        "operatorNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized operator UID record.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 120
+        }
+      },
+      "required": ["email"]
+    }
+  },
+  "firestore": {
+    "/colognes/{cologneId}": {
+      "schema": { "$ref": "#/entities/Cologne" },
+      "description": "Public 5 ml cologne catalog managed by the operator."
+    },
+    "/storeConfig/{configId}": {
+      "schema": { "$ref": "#/entities/StoreConfig" },
+      "description": "Public storefront SMS/payment configuration at /storeConfig/public."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Incoming customer SMS orders; customers create, only operator reads and updates."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Additional operator UIDs."
+    }
+  }
+}

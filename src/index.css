@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@theme {
+  --color-light-primary: #85230D;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #A63A22;
+  --color-light-on-primary-container: #FFCDC2;
+  --color-light-secondary: #3A6758;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #BCEDDA;
+  --color-light-on-secondary-container: #406D5E;
+  --color-light-tertiary: #004D68;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #006689;
+  --color-light-on-tertiary-container: #ABE0FF;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+  --color-light-background: #FDF9F3;
+  --color-light-on-background: #1C1C18;
+  --color-light-surface: #FDF9F3;
+  --color-light-surface-dim: #DDDAD4;
+  --color-light-surface-bright: #FDF9F3;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F7F3ED;
+  --color-light-surface-container: #F1EDE7;
+  --color-light-surface-container-high: #EBE8E2;
+  --color-light-surface-container-highest: #E6E2DC;
+  --color-light-on-surface: #1C1C18;
+  --color-light-surface-variant: #FCDBD4;
+  --color-light-on-surface-variant: #57423D;
+  --color-light-outline: #8B716C;
+  --color-light-outline-variant: #DFC0B9;
+  --color-light-inverse-surface: #31302D;
+  --color-light-inverse-on-surface: #F4F0EA;
+  --color-light-inverse-primary: #FFB4A3;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-headline: "Cormorant Garamond", Georgia, serif;
+  --font-title: "Lato", system-ui, -apple-system, sans-serif;
+  --font-body: "Lato", system-ui, -apple-system, sans-serif;
+  --font-label: "Lato", system-ui, -apple-system, sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, SFMono-Regular, monospace;
+
+  --text-display-lg: 3.25rem;
+  --text-display-lg--line-height: 3.5rem;
+  --text-display-lg--letter-spacing: -0.02em;
+  --text-display-lg--font-weight: 600;
+
+  --text-display-lg-mobile: 2.125rem;
+  --text-display-lg-mobile--line-height: 2.375rem;
+  --text-display-lg-mobile--letter-spacing: -0.01em;
+  --text-display-lg-mobile--font-weight: 600;
+
+  --text-headline-lg: 2.25rem;
+  --text-headline-lg--line-height: 2.625rem;
+  --text-headline-lg--letter-spacing: -0.01em;
+  --text-headline-lg--font-weight: 600;
+
+  --text-headline-lg-mobile: 1.75rem;
+  --text-headline-lg-mobile--line-height: 2.125rem;
+  --text-headline-lg-mobile--font-weight: 600;
+
+  --text-headline-md: 1.75rem;
+  --text-headline-md--line-height: 2.125rem;
+  --text-headline-md--font-weight: 600;
+
+  --text-headline-sm: 1.375rem;
+  --text-headline-sm--line-height: 1.75rem;
+  --text-headline-sm--font-weight: 600;
+
+  --text-title-md: 1rem;
+  --text-title-md--line-height: 1.5rem;
+  --text-title-md--font-weight: 700;
+
+  --text-body-lg: 1rem;
+  --text-body-lg--line-height: 1.5rem;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 0.875rem;
+  --text-body-md--line-height: 1.25rem;
+  --text-body-md--letter-spacing: 0.005em;
+  --text-body-md--font-weight: 400;
+
+  --text-label-lg: 0.875rem;
+  --text-label-lg--line-height: 1.25rem;
+  --text-label-lg--letter-spacing: 0.01em;
+  --text-label-lg--font-weight: 700;
+
+  --text-label-md: 0.75rem;
+  --text-label-md--line-height: 1rem;
+  --text-label-md--letter-spacing: 0.03em;
+  --text-label-md--font-weight: 700;
+
+  --text-mono-lg: 1.25rem;
+  --text-mono-lg--line-height: 1.5rem;
+  --text-mono-lg--letter-spacing: -0.01em;
+  --text-mono-lg--font-weight: 600;
+
+  --text-mono-sm: 0.75rem;
+  --text-mono-sm--line-height: 1rem;
+  --text-mono-sm--letter-spacing: 0.02em;
+  --text-mono-sm--font-weight: 500;
+
+  --radius-sm: 2px;
+  --radius-DEFAULT: 4px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    background-color: var(--color-light-surface);
+    color: var(--color-light-on-surface);
+    scroll-behavior: smooth;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    &:focus-visible {
+      outline: 2px solid var(--color-light-primary);
+      outline-offset: 2px;
+    }
+  }
+}
+
+/* Modal entrance animation honoring prefers-reduced-motion */
+@media (prefers-reduced-motion: no-preference) {
+  .modal-panel-enter {
+    animation: modalPanelEnter 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .modal-backdrop-enter {
+    animation: modalBackdropEnter 160ms ease-out;
+  }
+}
+
+@keyframes modalPanelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes modalBackdropEnter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,174 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Global Helpers ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'liad.shauman@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // --- Validation Blueprints ---
+    function isValidCologne(data) {
+      return data.keys().hasAll([
+        'house', 'name', 'price', 'inStock', 'featured', 'notesLine', 'summary',
+        'concentration', 'longevity', 'season', 'tags', 'occasions',
+        'pyramidTop', 'pyramidHeart', 'pyramidBase', 'imageUrl', 'sortOrder', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'house', 'name', 'price', 'inStock', 'featured', 'notesLine', 'summary',
+        'concentration', 'longevity', 'season', 'tags', 'occasions',
+        'pyramidTop', 'pyramidHeart', 'pyramidBase', 'imageUrl', 'sortOrder', 'updatedAt'
+      ]) &&
+      data.house is string && data.house.size() >= 1 && data.house.size() <= 60 &&
+      data.name is string && data.name.size() >= 1 && data.name.size() <= 80 &&
+      data.price is number && data.price >= 1 && data.price <= 200 &&
+      data.inStock is bool &&
+      data.featured is bool &&
+      data.notesLine is string && data.notesLine.size() >= 1 && data.notesLine.size() <= 140 &&
+      data.summary is string && data.summary.size() >= 1 && data.summary.size() <= 400 &&
+      data.concentration is string && data.concentration.size() >= 1 && data.concentration.size() <= 40 &&
+      data.longevity is string && data.longevity.size() >= 1 && data.longevity.size() <= 40 &&
+      data.season is string && data.season.size() >= 1 && data.season.size() <= 60 &&
+      data.tags is list && data.tags.size() >= 1 && data.tags.size() <= 4 &&
+      data.tags.hasOnly(['fresh', 'warm', 'night', 'budget']) &&
+      data.occasions is list && data.occasions.size() >= 1 && data.occasions.size() <= 4 &&
+      data.occasions[0] is string && data.occasions[0].size() <= 40 &&
+      data.pyramidTop is string && data.pyramidTop.size() <= 160 &&
+      data.pyramidHeart is string && data.pyramidHeart.size() <= 160 &&
+      data.pyramidBase is string && data.pyramidBase.size() <= 160 &&
+      data.imageUrl is string && data.imageUrl.size() <= 600 &&
+      data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 999 &&
+      data.updatedAt is timestamp && data.updatedAt == request.time;
+    }
+
+    function isValidStoreConfig(data) {
+      return data.keys().hasAll([
+        'brandName', 'smsPhone', 'smsDisplay', 'venmoHandle', 'instagramHandle',
+        'pickupNote', 'shippingCost', 'freeShippingMin', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'brandName', 'smsPhone', 'smsDisplay', 'venmoHandle', 'instagramHandle',
+        'pickupNote', 'shippingCost', 'freeShippingMin', 'updatedAt'
+      ]) &&
+      data.brandName is string && data.brandName.size() >= 1 && data.brandName.size() <= 60 &&
+      data.smsPhone is string && data.smsPhone.size() >= 3 && data.smsPhone.size() <= 30 &&
+      data.smsPhone.matches('^[0-9+()\\-\\s]+$') &&
+      data.smsDisplay is string && data.smsDisplay.size() >= 3 && data.smsDisplay.size() <= 30 &&
+      data.venmoHandle is string && data.venmoHandle.size() <= 50 &&
+      data.instagramHandle is string && data.instagramHandle.size() <= 50 &&
+      data.pickupNote is string && data.pickupNote.size() <= 120 &&
+      data.shippingCost is number && data.shippingCost >= 0 && data.shippingCost <= 50 &&
+      data.freeShippingMin is number && data.freeShippingMin >= 0 && data.freeShippingMin <= 20 &&
+      data.updatedAt is timestamp && data.updatedAt == request.time;
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll([
+        'orderCode', 'customerName', 'customerPhone', 'itemsSummary', 'itemCount',
+        'totalDollars', 'paymentMethod', 'deliveryMethod', 'note',
+        'status', 'operatorNote', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'orderCode', 'customerName', 'customerPhone', 'itemsSummary', 'itemCount',
+        'totalDollars', 'paymentMethod', 'deliveryMethod', 'note',
+        'status', 'operatorNote', 'createdAt', 'updatedAt'
+      ]) &&
+      data.orderCode is string && data.orderCode.size() >= 4 && data.orderCode.size() <= 16 &&
+      data.orderCode.matches('^AD-[0-9]{4,8}$') &&
+      data.customerName is string && data.customerName.size() <= 80 &&
+      data.customerPhone is string && data.customerPhone.size() <= 40 &&
+      data.itemsSummary is string && data.itemsSummary.size() >= 1 && data.itemsSummary.size() <= 500 &&
+      data.itemCount is number && data.itemCount >= 1 && data.itemCount <= 50 &&
+      data.totalDollars is number && data.totalDollars >= 1 && data.totalDollars <= 5000 &&
+      data.paymentMethod is string && data.paymentMethod in ['Venmo', 'Cash'] &&
+      data.deliveryMethod is string && data.deliveryMethod in ['Local Pickup', 'USPS Shipping'] &&
+      data.note is string && data.note.size() <= 240 &&
+      data.status is string && data.status in ['new', 'confirmed', 'ready', 'completed', 'cancelled'] &&
+      data.operatorNote is string && data.operatorNote.size() <= 240 &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    // --- Public Catalog: Colognes ---
+    match /colognes/{cologneId} {
+      allow get: if isValidId(cologneId);
+      allow list: if true;
+      allow create: if isVerifiedUser() && isValidId(cologneId) && isValidCologne(incoming()) && isAdmin();
+      allow update: if isVerifiedUser() && isValidId(cologneId) && isValidCologne(incoming()) && isAdmin() &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'house', 'name', 'price', 'inStock', 'featured', 'notesLine', 'summary',
+          'concentration', 'longevity', 'season', 'tags', 'occasions',
+          'pyramidTop', 'pyramidHeart', 'pyramidBase', 'imageUrl', 'sortOrder', 'updatedAt'
+        ]);
+      allow delete: if isVerifiedUser() && isValidId(cologneId) && isAdmin();
+    }
+
+    // --- Public Storefront Settings (SMS number, Venmo, shipping) ---
+    match /storeConfig/{configId} {
+      allow get: if configId == 'public';
+      allow list: if false;
+      allow create: if isVerifiedUser() && configId == 'public' && isValidStoreConfig(incoming()) && isAdmin();
+      allow update: if isVerifiedUser() && configId == 'public' && isValidStoreConfig(incoming()) && isAdmin() &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'brandName', 'smsPhone', 'smsDisplay', 'venmoHandle', 'instagramHandle',
+          'pickupNote', 'shippingCost', 'freeShippingMin', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    // --- Incoming Customer SMS Orders (PII restricted to Operator) ---
+    match /orders/{orderId} {
+      allow get: if isVerifiedUser() && isValidId(orderId) && isAdmin();
+      allow list: if isVerifiedUser() && isAdmin();
+      allow create: if isValidId(orderId) &&
+        isValidOrder(incoming()) &&
+        incoming().status == 'new' &&
+        incoming().operatorNote == '' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(orderId) &&
+        isValidOrder(incoming()) &&
+        isAdmin() &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'operatorNote', 'updatedAt']);
+      allow delete: if isVerifiedUser() && isValidId(orderId) && isAdmin();
+    }
+
+    // --- Operator Role Table ---
+    match /admins/{adminId} {
+      allow get: if isVerifiedUser() && isValidId(adminId) && isAdmin();
+      allow list: if false;
+      allow write: if false;
+    }
+  }
+}

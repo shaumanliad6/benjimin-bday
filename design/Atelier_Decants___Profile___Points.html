@@ -1,0 +1,554 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atelier Decants — Profile &amp; Points</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5e2b6f963271de3b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#85230D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#A63A22',
+        'light-on-primary-container': '#FFCDC2',
+        'light-secondary': '#3A6758',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#BCEDDA',
+        'light-on-secondary-container': '#406D5E',
+        'light-tertiary': '#004D68',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#006689',
+        'light-on-tertiary-container': '#ABE0FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FDF9F3',
+        'light-on-background': '#1C1C18',
+        'light-surface': '#FDF9F3',
+        'light-surface-dim': '#DDDAD4',
+        'light-surface-bright': '#FDF9F3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3ED',
+        'light-surface-container': '#F1EDE7',
+        'light-surface-container-high': '#EBE8E2',
+        'light-surface-container-highest': '#E6E2DC',
+        'light-on-surface': '#1C1C18',
+        'light-surface-variant': '#FCDBD4',
+        'light-on-surface-variant': '#57423D',
+        'light-outline': '#8B716C',
+        'light-outline-variant': '#DFC0B9',
+        'light-inverse-surface': '#31302D',
+        'light-inverse-on-surface': '#F4F0EA',
+        'light-inverse-primary': '#FFB4A3',
+        'dark-primary': '#FFB4A3',
+        'dark-on-primary': '#630F00',
+        'dark-primary-container': '#A63A22',
+        'dark-on-primary-container': '#FFCDC2',
+        'dark-secondary': '#A1D1BF',
+        'dark-on-secondary': '#04382B',
+        'dark-secondary-container': '#214F41',
+        'dark-on-secondary-container': '#90BFAE',
+        'dark-tertiary': '#87CFF7',
+        'dark-on-tertiary': '#003549',
+        'dark-tertiary-container': '#006689',
+        'dark-on-tertiary-container': '#ABE0FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141310',
+        'dark-on-background': '#E6E2DC',
+        'dark-surface': '#141310',
+        'dark-surface-dim': '#141310',
+        'dark-surface-bright': '#3A3935',
+        'dark-surface-container-lowest': '#0F0E0B',
+        'dark-surface-container-low': '#1C1C18',
+        'dark-surface-container': '#20201C',
+        'dark-surface-container-high': '#2B2A26',
+        'dark-surface-container-highest': '#363531',
+        'dark-on-surface': '#E6E2DC',
+        'dark-surface-variant': '#57423D',
+        'dark-on-surface-variant': '#DFC0B9',
+        'dark-outline': '#A68B84',
+        'dark-outline-variant': '#57423D',
+        'dark-inverse-surface': '#E6E2DC',
+        'dark-inverse-on-surface': '#31302D',
+        'dark-inverse-primary': '#A63A22',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Storefront Header (Matches AtelierDecants.html shell) -->
+    <header class="border-b border-light-outline-variant bg-light-surface-container-lowest">
+      <div class="max-w-6xl mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-light-primary text-headline-sm" aria-hidden="true">science</span>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Atelier Decants</span>
+        </div>
+
+        <nav aria-label="Primary navigation" class="flex flex-wrap items-center gap-gutter-md">
+          <a href="../decant-catalog/AtelierDecants.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface pb-gutter-xs transition-colors duration-state-change ease-state-change">Catalog</a>
+          <a href="ProfileAndSettings.html" aria-current="page" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-gutter-xs">Account</a>
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="openRedeemModal(&#39;Custom Mix (5 ml Decants)&#39;)" class="inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm rounded border border-light-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat_bubble_outline</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">DM or Text to Order</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Profile & Settings Content -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Profile Identity Block -->
+      <section aria-label="Member profile" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-lg">
+          <div class="w-16 h-16 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md">MR</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
+                Marcus Reyes
+              </h1>
+              <span data-design-text-token="label-md" class="font-label text-label-md bg-light-secondary-container text-light-on-secondary-container px-gutter-sm py-gutter-xs rounded-full">Gold Decant Member</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              @marcus.scents · Member since Oct 2025 · 4 orders completed
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md bg-light-surface-container text-light-on-surface px-gutter-md py-gutter-xs rounded-full">Fresh Citrus</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md bg-light-surface-container text-light-on-surface px-gutter-md py-gutter-xs rounded-full">Warm Vanilla</span>
+        </div>
+      </section>
+
+      <!-- Two-Column Grid: Loyalty Points (Left) + Account Settings (Right) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left Column: Decant Points & Rewards -->
+        <section aria-label="Decant points and rewards" class="lg:col-span-5 flex flex-col gap-gutter-lg">
+
+          <!-- Points Balance Card -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-hidden flex flex-col">
+            <div class="p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Decant Points</h2>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">
+                    Points-only store · Buy packs below to redeem 5 ml bottles
+                  </p>
+                </div>
+                <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-primary tabular-nums shrink-0">340 pts</span>
+              </header>
+
+              <!-- Points Summary -->
+              <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Redemption Power</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary tabular-nums">Up to 6 × 50 pts</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-container-highest overflow-hidden">
+                  <div class="h-full w-4/5 bg-light-secondary rounded-full"></div>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  Enough for two 150 pts niche decants or three 100 pts designer decants.
+                </p>
+              </div>
+            </div>
+
+            <footer class="px-gutter-lg pb-gutter-lg pt-gutter-sm border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">10 pts = $1 value</span>
+              <a href="../decant-catalog/AtelierDecants.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm rounded border border-light-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Redeem in Catalog</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Buy Points Packs (Only Revenue Stream) -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+            <div>
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Buy Points Packs</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">
+                All decants are redeemed with points. Pay via <span class="text-light-on-surface font-bold">Cash or Venmo</span> when you message to load your balance.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <button type="button" onclick="openBuyPackModal(&#39;50 pts&#39;, &#39;$5&#39;)" class="text-left p-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container transition-colors duration-state-change ease-state-change flex flex-col gap-gutter-xs">
+                <div class="flex items-baseline justify-between gap-gutter-xs">
+                  <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-on-surface tabular-nums">50 pts</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">$5</span>
+                </div>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">1 × 50 pts decant</span>
+              </button>
+
+              <button type="button" onclick="openBuyPackModal(&#39;100 pts&#39;, &#39;$10&#39;)" class="text-left p-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container transition-colors duration-state-change ease-state-change flex flex-col gap-gutter-xs">
+                <div class="flex items-baseline justify-between gap-gutter-xs">
+                  <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-on-surface tabular-nums">100 pts</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">$10</span>
+                </div>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">1 × 100 pts decant</span>
+              </button>
+
+              <button type="button" onclick="openBuyPackModal(&#39;150 pts&#39;, &#39;$15&#39;)" class="text-left p-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container transition-colors duration-state-change ease-state-change flex flex-col gap-gutter-xs">
+                <div class="flex items-baseline justify-between gap-gutter-xs">
+                  <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-on-surface tabular-nums">150 pts</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">$15</span>
+                </div>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Sospiro — Vibrato tier</span>
+              </button>
+
+              <button type="button" onclick="openBuyPackModal(&#39;300 pts&#39;, &#39;$25&#39;)" class="text-left p-gutter-md rounded border border-light-primary bg-light-surface-variant hover:opacity-95 transition-opacity duration-state-change ease-state-change flex flex-col gap-gutter-xs">
+                <div class="flex items-baseline justify-between gap-gutter-xs">
+                  <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-on-surface tabular-nums">300 pts</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">$25</span>
+                </div>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Best value · Save $5</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Points History -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Points Ledger</h2>
+            <ul class="divide-y divide-light-outline-variant">
+              <li class="py-gutter-sm flex items-center justify-between gap-gutter-md">
+                <div>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Redeemed Sospiro — Vibrato (5 ml)</p>
+                  <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Dec 18, 2026</p>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">-150 pts</span>
+              </li>
+              <li class="py-gutter-sm flex items-center justify-between gap-gutter-md">
+                <div>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Bought 300 pts Pack ($25 · Venmo)</p>
+                  <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Dec 18, 2026</p>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary tabular-nums">+300 pts</span>
+              </li>
+              <li class="py-gutter-sm flex items-center justify-between gap-gutter-md">
+                <div>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Redeemed Jean Paul Gaultier — Le Mâle Le Parfum (5 ml)</p>
+                  <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Nov 29, 2026</p>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">-100 pts</span>
+              </li>
+              <li class="pt-gutter-sm flex items-center justify-between gap-gutter-md">
+                <div>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Bought 150 pts Pack ($15 · Cash)</p>
+                  <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Nov 29, 2026</p>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary tabular-nums">+150 pts</span>
+              </li>
+            </ul>
+          </article>
+
+        </section>
+
+        <!-- Right Column: Account Settings -->
+        <section aria-label="Account settings" class="lg:col-span-7 flex flex-col gap-gutter-lg">
+
+          <form onsubmit="saveSettings(event)" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl flex flex-col gap-gutter-xl">
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Account Settings</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">
+                Keep your contact details updated so DM and text orders match your points balance automatically.
+              </p>
+            </div>
+
+            <!-- Contact Details -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="setting-name" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Full Name</label>
+                <input id="setting-name" type="text" value="Marcus Reyes" class="rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-light-primary focus:ring-light-primary">
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="setting-ig" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Instagram Handle</label>
+                <input id="setting-ig" type="text" value="@marcus.scents" class="rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-light-primary focus:ring-light-primary">
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="setting-phone" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Mobile Number (SMS)</label>
+                <input id="setting-phone" type="tel" value="(555) 234-8910" class="rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-mono text-body-md px-gutter-md py-gutter-sm tabular-nums focus:border-light-primary focus:ring-light-primary">
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="setting-delivery" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Preferred Handoff</label>
+                <select id="setting-delivery" class="rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-light-primary focus:ring-light-primary">
+                  <option selected>Local Pickup</option>
+                  <option>USPS First-Class Shipping</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="setting-payment" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Payment Method</label>
+                <select id="setting-payment" class="rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-light-primary focus:ring-light-primary">
+                  <option value="Venmo" selected>Venmo</option>
+                  <option value="Cash">Cash</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="setting-venmo" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Venmo Handle</label>
+                <input id="setting-venmo" type="text" value="@marcus-reyes" class="rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-light-primary focus:ring-light-primary">
+              </div>
+            </div>
+
+            <!-- Notification Toggles -->
+            <div class="pt-gutter-lg border-t border-light-outline-variant flex flex-col gap-gutter-md">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Notifications</h3>
+
+              <label class="flex items-center justify-between gap-gutter-md cursor-pointer">
+                <div>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface block">New 5 ml bottle drops</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">SMS alert when new niche bottles are added</span>
+                </div>
+                <input type="checkbox" checked class="w-5 h-5 rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+              </label>
+
+              <label class="flex items-center justify-between gap-gutter-md cursor-pointer">
+                <div>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface block">Points &amp; reward milestones</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Notify when your points balance unlocks a new 5 ml decant</span>
+                </div>
+                <input type="checkbox" checked class="w-5 h-5 rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+              </label>
+
+              <label class="flex items-center justify-between gap-gutter-md cursor-pointer">
+                <div>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface block">Restock alerts</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Ping when Sospiro — Vibrato or French Avenue — Liquid Brun refills arrive</span>
+                </div>
+                <input type="checkbox" class="w-5 h-5 rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+              </label>
+            </div>
+
+            <div class="pt-gutter-lg border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+              <p id="settings-saved-msg" data-design-text-token="label-md" class="font-label text-label-md text-light-secondary" hidden>
+                Account settings saved.
+              </p>
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="ml-auto inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm rounded border border-light-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Save Account Settings</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Isolated Destructive / Sign-out Section -->
+          <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Session &amp; Account</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Sign out on this device without affecting your 340 pts balance.</p>
+            </div>
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm bg-light-surface-container-lowest text-light-error px-gutter-md py-gutter-sm rounded border border-light-outline-variant hover:bg-light-error-container hover:text-light-on-error-container transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Sign Out</span>
+            </button>
+          </div>
+
+        </section>
+      </div>
+
+    </main>
+
+    <!-- Simple Footer (Matches AtelierDecants.html shell) -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-low">
+      <div class="max-w-6xl mx-auto px-page-margin py-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+          Atelier Decants · Freshly decanted 5 ml glass atomizers
+        </p>
+        <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums text-balance">
+          Points-only redemptions · Buy points via Cash or Venmo
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- One-Tap DM / Text Redeem Modal -->
+  <!-- COMPONENT: modal-standard -->
+  <dialog id="redeem-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="modal-standard-01-title" aria-describedby="modal-standard-01-desc modal-standard-01-body" class="bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant rounded p-0 w-11/12 max-w-md mx-auto my-auto backdrop:bg-light-inverse-surface/40">
+    <header class="flex items-start justify-between gap-gutter-md p-gutter-lg border-b border-light-outline-variant">
+      <div>
+        <h2 id="modal-standard-01-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">
+          Redeem Points via DM / Text
+        </h2>
+        <p id="modal-standard-01-desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">
+          Account: @marcus.scents · <span class="font-mono text-light-primary tabular-nums">340 pts</span>
+        </p>
+      </div>
+      <button type="button" aria-label="Close dialog" onclick="document.getElementById(&#39;redeem-modal&#39;).close()" class="inline-flex items-center justify-center w-10 h-10 shrink-0 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container">
+        <span class="material-symbols-outlined text-title-md">close</span>
+      </button>
+    </header>
+
+    <div id="modal-standard-01-body" class="p-gutter-lg flex flex-col gap-gutter-md">
+      <label for="redeem-message-box" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">
+        Ready-to-send message
+      </label>
+      <textarea id="redeem-message-box" rows="3" readonly class="w-full rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md p-gutter-md focus:outline-none focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary"></textarea>
+      <p id="redeem-copy-feedback" data-design-text-token="label-md" class="font-label text-label-md text-light-secondary" hidden>
+        Message copied — paste it into Instagram DM or Messages.
+      </p>
+    </div>
+
+    <footer class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-gutter-sm p-gutter-lg border-t border-light-outline-variant bg-light-surface-container-low">
+      <button type="button" onclick="copyRedeemMessage()" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Copy Text</span>
+      </button>
+      <a id="redeem-sms-link" href="sms:" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">sms</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Open Text / SMS</span>
+      </a>
+    </footer>
+  </dialog>
+
+  <script>
+    function openRedeemModal(rewardText) {
+      const modal = document.getElementById('redeem-modal');
+      const titleEl = document.getElementById('modal-standard-01-title');
+      const descEl = document.getElementById('modal-standard-01-desc');
+      const box = document.getElementById('redeem-message-box');
+      const smsLink = document.getElementById('redeem-sms-link');
+      const feedback = document.getElementById('redeem-copy-feedback');
+
+      const msg = `Hey! It's Marcus (@marcus.scents). I'd like to use ${rewardText} on my next 5 ml decant order.`;
+      if (titleEl) titleEl.textContent = 'Redeem Points via DM / Text';
+      if (descEl) descEl.innerHTML = 'Account: @marcus.scents · <span class="font-mono text-light-primary tabular-nums">340 pts</span>';
+      if (box) box.value = msg;
+      if (smsLink) smsLink.href = `sms:?&body=${encodeURIComponent(msg)}`;
+      if (feedback) feedback.hidden = true;
+
+      if (modal && typeof modal.showModal === 'function') {
+        modal.showModal();
+      }
+    }
+
+    function openBuyPackModal(pts, price) {
+      const modal = document.getElementById('redeem-modal');
+      const titleEl = document.getElementById('modal-standard-01-title');
+      const descEl = document.getElementById('modal-standard-01-desc');
+      const box = document.getElementById('redeem-message-box');
+      const smsLink = document.getElementById('redeem-sms-link');
+      const feedback = document.getElementById('redeem-copy-feedback');
+      const paymentEl = document.getElementById('setting-payment');
+      const paymentMethod = paymentEl ? paymentEl.value : 'Cash or Venmo';
+
+      const msg = `Hey! It's Marcus (@marcus.scents). I'd like to buy the ${pts} Decant Points pack for ${price} via ${paymentMethod}.`;
+      if (titleEl) titleEl.textContent = `Buy ${pts} Pack (${price})`;
+      if (descEl) descEl.textContent = `Loads ${pts} into @marcus.scents · Pay via Cash or Venmo`;
+      if (box) box.value = msg;
+      if (smsLink) smsLink.href = `sms:?&body=${encodeURIComponent(msg)}`;
+      if (feedback) feedback.hidden = true;
+
+      if (modal && typeof modal.showModal === 'function') {
+        modal.showModal();
+      }
+    }
+
+    function copyRedeemMessage() {
+      const box = document.getElementById('redeem-message-box');
+      const feedback = document.getElementById('redeem-copy-feedback');
+      if (!box) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(box.value).catch(() => {});
+      }
+      if (feedback) feedback.hidden = false;
+    }
+
+    function saveSettings(event) {
+      event.preventDefault();
+      const msg = document.getElementById('settings-saved-msg');
+      if (msg) msg.hidden = false;
+    }
+  </script>
+
+
+</body></html>
