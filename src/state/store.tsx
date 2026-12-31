@@ -49,8 +49,52 @@ import {
   googleProvider,
   handleFirestoreError,
 } from '../firebase';
+import {
+  FINDER_CREDIT_DOLLARS,
+  OPERATOR_PASSWORD,
+  makeFinderCode,
+  type FinderCredit,
+} from '../data/secret';
 
 const CART_STORAGE_KEY = 'atelierDecantsBag_v3';
+const OPERATOR_UNLOCK_KEY = 'atelierOperatorUnlocked';
+const FINDER_CREDIT_KEY = 'atelierFinderCredit';
+const FINDER_CREDIT_USED_KEY = 'atelierFinderCreditUsed';
+
+function loadOperatorUnlocked(): boolean {
+  try {
+    return window.sessionStorage.getItem(OPERATOR_UNLOCK_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function loadFinderCredit(): FinderCredit | null {
+  try {
+    const raw = window.localStorage.getItem(FINDER_CREDIT_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (typeof parsed?.code === 'string' && typeof parsed?.amount === 'number') {
+      return { code: parsed.code, amount: parsed.amount };
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+function hasUsedFinderCredit(): boolean {
+  try {
+    return window.localStorage.getItem(FINDER_CREDIT_USED_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+export function applyFinderCredit(total: number, credit: FinderCredit | null): number {
+  if (!credit) return 0;
+  return Math.max(0, Math.min(credit.amount, total - 1));
+}
 
 export interface SubmitOrderInput {
   customerName: string;
@@ -74,6 +118,14 @@ interface StoreContextValue {
   isOperator: boolean;
   signInOperator: () => Promise<void>;
   signOutOperator: () => Promise<void>;
+  operatorUnlocked: boolean;
+  unlockOperator: (password: string) => boolean;
+  lockOperator: () => void;
+
+  // Secret finder credit
+  finderCredit: FinderCredit | null;
+  finderCreditUsed: boolean;
+  claimFinderCredit: () => FinderCredit | null;
 
   // Live Catalog & Config
   colognes: Cologne[];
@@ -147,6 +199,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [ordersLoading, setOrdersLoading] = useState(false);
 
   const [cart, setCart] = useState<CartItem[]>(loadSavedCart);
+  const [operatorUnlocked, setOperatorUnlocked] = useState<boolean>(loadOperatorUnlocked);
+  const [finderCredit, setFinderCredit] = useState<FinderCredit | null>(loadFinderCredit);
+  const [finderCreditUsed, setFinderCreditUsed] = useState<boolean>(hasUsedFinderCredit);
 
   const isOperator = Boolean(
     user &&
@@ -325,6 +380,44 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         await signOut(auth);
       },
 
+      operatorUnlocked,
+
+      unlockOperator: (password) => {
+        if (password !== OPERATOR_PASSWORD) return false;
+        try {
+          window.sessionStorage.setItem(OPERATOR_UNLOCK_KEY, '1');
+        } catch {
+          // Ignore storage errors
+        }
+        setOperatorUnlocked(true);
+        return true;
+      },
+
+      lockOperator: () => {
+        try {
+          window.sessionStorage.removeItem(OPERATOR_UNLOCK_KEY);
+        } catch {
+          // Ignore storage errors
+        }
+        setOperatorUnlocked(false);
+      },
+
+      finderCredit,
+      finderCreditUsed,
+
+      claimFinderCredit: () => {
+        if (finderCredit) return finderCredit;
+        if (finderCreditUsed) return null;
+        const next: FinderCredit = { code: makeFinderCode(), amount: FINDER_CREDIT_DOLLARS };
+        try {
+          window.localStorage.setItem(FINDER_CREDIT_KEY, JSON.stringify(next));
+        } catch {
+          // Ignore storage errors
+        }
+        setFinderCredit(next);
+        return next;
+      },
+
       colognes,
       catalogFromCloud,
       catalogLoading,
@@ -390,13 +483,22 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           itemCount < storeConfig.freeShippingMin
             ? storeConfig.shippingCost
             : 0;
-        const totalDollars = subtotal + shipping;
+        const creditApplied = applyFinderCredit(subtotal + shipping, finderCredit);
+        const creditLine =
+          finderCredit && creditApplied > 0
+            ? `Secret finder credit ${finderCredit.code}: -$${creditApplied}`
+            : '';
+        const totalDollars = subtotal + shipping - creditApplied;
         const orderCode = makeOrderCode();
         const orderDocId = `${orderCode.toLowerCase()}-${Date.now()}`;
         const itemsSummary = clampString(lines.join(', '), 500);
         const customerName = clampString(input.customerName, 80);
         const customerPhone = clampString(input.customerPhone, 40);
-        const note = clampString(input.note, 240);
+        const customerNote = clampString(input.note, 240);
+        const note = clampString(
+          [creditLine, customerNote].filter(Boolean).join(' · '),
+          240
+        );
 
         const payload = {
           orderCode,
@@ -434,9 +536,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         const smsParts = [
           senderLine,
           ...lines.map((l) => `• ${l}`),
+          ...(creditLine ? [`• ${creditLine}`] : []),
           `Total: $${totalDollars} · ${input.paymentMethod} · ${deliveryLine}`,
         ];
-        if (note) smsParts.push(`Note: ${note}`);
+        if (customerNote) smsParts.push(`Note: ${customerNote}`);
 
         const smsBody = smsParts.join('\n');
         const smsHref = `sms:${cleanSmsNumber(storeConfig.smsPhone)}?&body=${encodeURIComponent(
@@ -444,6 +547,17 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         )}`;
 
         setCart([]);
+
+        if (creditApplied > 0) {
+          try {
+            window.localStorage.removeItem(FINDER_CREDIT_KEY);
+            window.localStorage.setItem(FINDER_CREDIT_USED_KEY, '1');
+          } catch {
+            // Ignore storage errors
+          }
+          setFinderCredit(null);
+          setFinderCreditUsed(true);
+        }
 
         return {
           orderCode,
@@ -607,6 +721,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     authReady,
     user,
     isOperator,
+    operatorUnlocked,
+    finderCredit,
+    finderCreditUsed,
     colognes,
     catalogFromCloud,
     catalogLoading,

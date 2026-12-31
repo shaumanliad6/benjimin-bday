@@ -11,6 +11,7 @@ import { DecantDetailModal } from './components/DecantDetailModal';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Footer, Header, type AppPage } from './components/Layout';
 import { OperatorView } from './components/OperatorView';
+import { SecretDoorModal } from './components/SecretDoorModal';
 import type { Cologne } from './data/catalog';
 import { StoreProvider, useStore } from './state/store';
 
@@ -22,9 +23,12 @@ function getInitialPage(): AppPage {
 }
 
 function AtelierApp() {
-  const { addToCart, getCartQuantity } = useStore();
-  const [page, setPage] = useState<AppPage>(getInitialPage);
+  const { addToCart, getCartQuantity, isOperator, operatorUnlocked } = useStore();
+  const [requestedPage, setPage] = useState<AppPage>(getInitialPage);
+  const canSeeOperator = isOperator || operatorUnlocked;
+  const page: AppPage = requestedPage === 'operator' && canSeeOperator ? 'operator' : 'store';
   const [bagOpen, setBagOpen] = useState(false);
+  const [secretOpen, setSecretOpen] = useState(false);
   const [inspectedCologne, setInspectedCologne] = useState<Cologne | null>(null);
   const [toastText, setToastText] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
@@ -91,7 +95,20 @@ function AtelierApp() {
         <OperatorView />
       )}
 
-      <Footer onNavigate={navigate} onOpenBag={() => setBagOpen(true)} />
+      <Footer
+        onNavigate={navigate}
+        onOpenBag={() => setBagOpen(true)}
+        onOpenSecret={() => setSecretOpen(true)}
+      />
+
+      <SecretDoorModal
+        open={secretOpen}
+        onClose={() => setSecretOpen(false)}
+        onOperatorUnlocked={() => {
+          setSecretOpen(false);
+          navigate('operator');
+        }}
+      />
 
       {toastText && !bagOpen && (
         <div

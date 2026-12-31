@@ -1,4 +1,4 @@
-import { FlaskConical, MessageSquare } from 'lucide-react';
+import { Droplet, FlaskConical, MessageSquare } from 'lucide-react';
 import { useStore } from '../state/store';
 
 export type AppPage = 'store' | 'operator';
@@ -16,7 +16,9 @@ export function Header({
   onJumpToHowItWorks,
   onOpenBag,
 }: HeaderProps) {
-  const { storeConfig, cartCount, cartSubtotal, isOperator, orders } = useStore();
+  const { storeConfig, cartCount, cartSubtotal, isOperator, operatorUnlocked, orders } =
+    useStore();
+  const showOperatorLink = isOperator || operatorUnlocked;
   const newOrderCount = isOperator ? orders.filter((o) => o.status === 'new').length : 0;
 
   return (
@@ -57,18 +59,20 @@ export function Header({
             How It Works
           </button>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('operator')}
-            aria-current={currentPage === 'operator' ? 'page' : undefined}
-            className={`font-label text-label-lg pb-0.5 whitespace-nowrap shrink-0 cursor-pointer border-b-2 transition-colors duration-150 ${
-              currentPage === 'operator'
-                ? 'text-light-primary border-light-primary'
-                : 'text-light-on-surface-variant border-transparent hover:text-light-on-surface'
-            }`}
-          >
-            {newOrderCount > 0 ? `Operator (${newOrderCount})` : 'Operator'}
-          </button>
+          {showOperatorLink && (
+            <button
+              type="button"
+              onClick={() => onNavigate('operator')}
+              aria-current={currentPage === 'operator' ? 'page' : undefined}
+              className={`font-label text-label-lg pb-0.5 whitespace-nowrap shrink-0 cursor-pointer border-b-2 transition-colors duration-150 ${
+                currentPage === 'operator'
+                  ? 'text-light-primary border-light-primary'
+                  : 'text-light-on-surface-variant border-transparent hover:text-light-on-surface'
+              }`}
+            >
+              {newOrderCount > 0 ? `Operator (${newOrderCount})` : 'Operator'}
+            </button>
+          )}
         </nav>
 
         {/* Zone 3: Single primary SMS Order CTA */}
@@ -92,17 +96,27 @@ export function Header({
 interface FooterProps {
   onNavigate: (page: AppPage) => void;
   onOpenBag: () => void;
+  onOpenSecret: () => void;
 }
 
-export function Footer({ onNavigate, onOpenBag }: FooterProps) {
-  const { storeConfig } = useStore();
+export function Footer({ onNavigate, onOpenBag, onOpenSecret }: FooterProps) {
+  const { storeConfig, isOperator, operatorUnlocked } = useStore();
+  const showOperatorLink = isOperator || operatorUnlocked;
 
   return (
     <footer className="border-t border-light-outline-variant bg-light-surface-container-low">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex flex-col gap-1">
-          <p className="font-headline text-headline-sm text-light-on-surface">
+          <p className="flex items-center gap-1.5 font-headline text-headline-sm text-light-on-surface">
             {storeConfig.brandName}
+            <button
+              type="button"
+              onClick={onOpenSecret}
+              aria-label="Drop"
+              className="inline-flex items-center justify-center w-6 h-6 -m-1 rounded-full text-light-outline-variant hover:text-light-primary focus-visible:text-light-primary transition-colors duration-500"
+            >
+              <Droplet className="w-3 h-3" aria-hidden="true" />
+            </button>
           </p>
           <p className="font-body text-body-md text-light-on-surface-variant">
             5 ml glass spray atomizers · SMS {storeConfig.smsDisplay}
@@ -125,13 +139,15 @@ export function Footer({ onNavigate, onOpenBag }: FooterProps) {
           >
             Order via SMS
           </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('operator')}
-            className="hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap"
-          >
-            Operator Panel
-          </button>
+          {showOperatorLink && (
+            <button
+              type="button"
+              onClick={() => onNavigate('operator')}
+              className="hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap"
+            >
+              Operator Panel
+            </button>
+          )}
         </div>
       </div>
     </footer>
