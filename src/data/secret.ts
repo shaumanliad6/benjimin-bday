@@ -3,7 +3,7 @@
 // determined visitor, so this password only hides the Operator panel. Real
 // data access is still enforced by Firebase sign-in + firestore.rules.
 export const OPERATOR_PASSWORD: string =
-  (import.meta.env.VITE_OPERATOR_PASSWORD as string | undefined) || '1234';
+  (import.meta.env.VITE_OPERATOR_PASSWORD as string | undefined) || '1112';
 
 export const FINDER_CREDIT_DOLLARS = 2;
 
