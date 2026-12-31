@@ -15,7 +15,7 @@ import {
   type DeliveryMethod,
   type PaymentMethod,
 } from '../data/catalog';
-import { useStore, type SubmitOrderResult } from '../state/store';
+import { applyFinderCredit, useStore, type SubmitOrderResult } from '../state/store';
 import { DecantImage } from './DecantImage';
 
 interface BagDrawerProps {
@@ -33,6 +33,7 @@ export function BagDrawer({ open, onClose }: BagDrawerProps) {
     setCartQuantity,
     removeFromCart,
     submitSmsOrder,
+    finderCredit,
   } = useStore();
 
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('Venmo');
@@ -84,7 +85,8 @@ export function BagDrawer({ open, onClose }: BagDrawerProps) {
       ? storeConfig.shippingCost
       : 0;
 
-  const finalTotal = cartSubtotal + shippingCost;
+  const creditApplied = applyFinderCredit(cartSubtotal + shippingCost, finderCredit);
+  const finalTotal = cartSubtotal + shippingCost - creditApplied;
 
   const previewLines = resolvedItems.map(
     ({ cologne, quantity }) =>
@@ -98,6 +100,9 @@ export function BagDrawer({ open, onClose }: BagDrawerProps) {
             ? `Hi ${storeConfig.brandName}! This is ${customerName.trim()}.`
             : `Hi ${storeConfig.brandName}!`,
           ...previewLines,
+          ...(finderCredit && creditApplied > 0
+            ? [`• Secret finder credit ${finderCredit.code}: -$${creditApplied}`]
+            : []),
           `Total: $${finalTotal} · ${paymentMethod} · ${
             deliveryMethod === 'USPS Shipping'
               ? shippingCost === 0
@@ -487,6 +492,7 @@ export function BagDrawer({ open, onClose }: BagDrawerProps) {
                 <p className="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
                   {cartCount} × 5 ml (~{cartCount * 70} sprays)
                   {shippingCost > 0 ? ` · +$${shippingCost} shipping` : ''}
+                  {creditApplied > 0 ? ` · -$${creditApplied} finder credit` : ''}
                 </p>
               </div>
               <span className="font-mono text-mono-lg text-light-on-surface font-semibold tabular-nums">
